@@ -1,0 +1,25 @@
+name: Failure alert
+
+# Private channel only. Run by hand to test that the alert arrives.
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      DISCORD_PREVIEW_WEBHOOK_URL:
+        required: true
+
+permissions: {}
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Send alert to the private channel
+        env:
+          DISCORD_PREVIEW_WEBHOOK_URL: ${{ secrets.DISCORD_PREVIEW_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEXT: ${{ github.workflow == 'Failure alert' && '✅ Vibe 周刊：这是一条测试提醒，不是故障。' || format('⚠️ Vibe 周刊：{0} 运行失败。当天还有后续自动重试；如果日志显示已构建完成、只是部署或推送失败，需要手动重跑失败的步骤。', github.workflow) }}
+        run: |
+          jq -n --arg text "$TEXT" --arg url "$RUN_URL" '{content: ($text + "\n<" + $url + ">"), allowed_mentions: {parse: []}}' \
+            | curl -sS --fail --max-time 20 --retry 2 -o /dev/null -H 'Content-Type: application/json' --data @- "$DISCORD_PREVIEW_WEBHOOK_URL"

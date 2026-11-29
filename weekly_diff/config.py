@@ -30,6 +30,12 @@ class ImagesConfig:
 
 
 @dataclass(frozen=True)
+class ScheduleConfig:
+    weekly_earliest_hour: int = 7
+    preview_earliest_hour: int = 17
+
+
+@dataclass(frozen=True)
 class SectionConfig:
     key: str
     title: str
@@ -218,6 +224,7 @@ class Config:
     dedupe: DedupeConfig
     discord: DiscordConfig
     sources: SourcesConfig
+    schedule: ScheduleConfig = ScheduleConfig()
     images: ImagesConfig = ImagesConfig()
 
     @property
@@ -320,5 +327,8 @@ def load_config(path: str | Path = "config.yaml") -> Config:
     except (OSError, UnicodeError, yaml.YAMLError):
         raise ConfigError("config: unable to read YAML configuration") from None
     cfg = _convert(raw, Config, "")
+    for key in ('weekly_earliest_hour', 'preview_earliest_hour'):
+        if not 0 <= getattr(cfg.schedule, key) <= 23:
+            raise ConfigError(f'schedule.{key}: must be 0-23')
     _validate(cfg)
     return cfg

@@ -34,6 +34,12 @@ site:
   timezone: "Australia/Melbourne"   # dates shown to readers
   feed_items: 20
 
+# Local hour before which scheduled runs do nothing. GitHub starts runs hours late,
+# so the workflows try several times and the first one inside the slot does the work.
+schedule:
+  weekly_earliest_hour: 7     # Monday
+  preview_earliest_hour: 17   # Friday
+
 issue:
   lookback_days: 7
   min_items: 10

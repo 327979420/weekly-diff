@@ -32,10 +32,11 @@ build/candidates.json            build/selection.json          data/issues/YYYY-
 ## Schedule (GitHub Actions, public repo)
 | Workflow | When (UTC) | Melbourne | Does |
 | --- | --- | --- | --- |
-| preview.yml | Fri 09:00 | Fri 20:00 (19:00 in winter) | build, post preview to `DISCORD_PREVIEW_WEBHOOK_URL`, upload site as artifact. Commits nothing. |
-| weekly.yml | Sun 21:00 | Mon 08:00 (07:00 in winter, AEST) | build, commit `data/`, deploy Pages, then Discord: public channel if `publish_enabled: true`, otherwise preview channel only. |
+| preview.yml | Fri 01:17, 04:17, 08:17 | Fri from 17:00, first attempt inside the slot | build, post preview to `DISCORD_PREVIEW_WEBHOOK_URL`, upload site as artifact. Commits nothing. |
+| weekly.yml | Sun 17:17, 19:17, 21:17, 23:17 | Mon from 07:00, first attempt inside the slot | build, commit `data/`, deploy Pages, then Discord: public channel if `publish_enabled: true`, otherwise preview channel only. |
 | pages.yml | push to main (templates, config, data/issues) | — | re-render and redeploy the site (e.g. after a rename). |
 | ci.yml | push / PR | — | tests. |
+alert.yml: a failed weekly or preview run posts to the private channel.
 All scheduled workflows also have `workflow_dispatch` with a `dry_run` option. `paused: true` makes scheduled runs exit early.
 
 ## Data layout

@@ -9,6 +9,7 @@ from weekly_diff import pipeline
 from weekly_diff.config import Config, ConfigError, load_config
 from weekly_diff.dates import issue_id_for, parse_issue_id
 from weekly_diff.log import redact, setup_logging
+from weekly_diff.schedule import SLOT_DAYS, is_due
 
 
 def _issue_id(value: str) -> str:
@@ -40,6 +41,7 @@ def make_parser() -> argparse.ArgumentParser:
             sub.add_argument("--preview", action="store_true")
         elif command == "status":
             sub.add_argument("--github-output", action="store_true")
+            sub.add_argument("--slot", choices=sorted(SLOT_DAYS))
     return parser
 
 
@@ -49,6 +51,8 @@ def _status(cfg: Config, args: argparse.Namespace) -> None:
         "publish_enabled": str(cfg.publish_enabled).lower(),
         "issue_id": args.issue,
     }
+    if args.slot:
+        values["due"] = str(is_due(cfg, args.slot, args.issue, datetime.now(timezone.utc))).lower()
     print(redact(f"name={cfg.name}"))
     for key, value in values.items():
         print(redact(f"{key}={value}"))

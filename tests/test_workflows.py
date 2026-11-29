@@ -9,7 +9,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / '.github' / 'workflows'
-PAUSE_GUARD = "github.event_name != 'schedule' || steps.status.outputs.paused != 'true'"
+GUARDS = {'weekly': "github.event_name != 'schedule' || steps.status.outputs.due == 'true'",
+          'preview': "github.event_name != 'schedule' || steps.gate.outputs.due == 'true'"}
 
 
 @pytest.fixture
@@ -28,10 +29,12 @@ def action_step(job: dict[str, Any], action: str) -> dict[str, Any]:
                 if step.get('uses', '').startswith(f'actions/{action}@'))
 
 
-@pytest.mark.parametrize(('name', 'cron'), [('weekly', '0 21 * * 0'), ('preview', '0 9 * * 5')])
-def test_schedules_and_manual_defaults(workflows: dict[str, Any], name: str, cron: str) -> None:
+@pytest.mark.parametrize(('name', 'crons'), [
+    ('weekly', ['17 17 * * 0', '17 19 * * 0', '17 21 * * 0', '17 23 * * 0']),
+    ('preview', ['17 1 * * 5', '17 4 * * 5', '17 8 * * 5'])])
+def test_schedules_and_manual_defaults(workflows: dict[str, Any], name: str, crons: list[str]) -> None:
     events = workflows[name]['on']
-    assert events['schedule'] == [{'cron': cron}]
+    assert events['schedule'] == [{'cron': cron} for cron in crons]
     option = events['workflow_dispatch']['inputs']['dry_run']
     assert option['type'] == 'boolean'
     assert option['default'] == 'true'
@@ -42,6 +45,8 @@ def test_official_actions_and_python(workflows: dict[str, Any], name: str) -> No
     majors = {'checkout': '7', 'setup-python': '7', 'upload-artifact': '7',
               'download-artifact': '8', 'upload-pages-artifact': '5', 'deploy-pages': '5'}
     for job in workflows[name]['jobs'].values():
+        if job.get('uses') == './.github/workflows/alert.yml':
+            continue
         assert job['runs-on'] == 'ubuntu-latest'
         for step in job['steps']:
             if 'uses' in step:
@@ -65,8 +70,9 @@ def test_least_privilege(workflows: dict[str, Any]) -> None:
         'ci': {'test': {'contents': 'read'}},
         'weekly': {'build': {'contents': 'write'},
                    'deploy': {'pages': 'write', 'id-token': 'write'},
-                   'publish': {'contents': 'read'}},
-        'preview': {'preview': {'contents': 'read'}},
+                   'publish': {'contents': 'read'}, 'alert': {}},
+        'preview': {'preview': {'contents': 'read', 'actions': 'read'}, 'alert': {}},
+        'alert': {'alert': {}},
         'pages': {'build': {'contents': 'read'},
                   'deploy': {'pages': 'write', 'id-token': 'write'}},
     }
@@ -76,24 +82,52 @@ def test_least_privilege(workflows: dict[str, Any]) -> None:
 
 
 @pytest.mark.parametrize(('name', 'job_name'), [('weekly', 'build'), ('preview', 'preview')])
-def test_paused_schedules_skip_every_subsequent_step(workflows: dict[str, Any], name: str, job_name: str) -> None:
+def test_not_due_schedules_skip_every_subsequent_step(workflows: dict[str, Any], name: str, job_name: str) -> None:
     steps = workflows[name]['jobs'][job_name]['steps']
     status_index = next(i for i, step in enumerate(steps) if step.get('id') == 'status')
-    assert steps[status_index]['run'] == 'python run.py status --github-output'
+    assert steps[status_index]['run'] == f'python run.py status --slot {name} --github-output'
     for step in steps[status_index + 1:]:
-        assert PAUSE_GUARD in step['if']
+        if step.get('id') == 'gate':
+            assert 'preview-done-$ISSUE_ID' in step['run']
+        elif step['name'] == 'Mark preview as posted':
+            assert step['if'] == "github.event_name == 'schedule' && steps.gate.outputs.due == 'true'"
+        else:
+            assert GUARDS[name] in step['if']
     if name == 'weekly':
-        job = workflows[name]['jobs']['build']
-        assert PAUSE_GUARD in job['outputs']['active']
+        job = workflows['weekly']['jobs']['build']
+        assert GUARDS['weekly'] in job['outputs']['active']
         assert "needs.build.outputs.active == 'true'" in workflows[name]['jobs']['deploy']['if']
+
+
+def test_queued_attempts_see_earlier_commits(workflows: dict[str, Any]) -> None:
+    checkout = action_step(workflows['weekly']['jobs']['build'], 'checkout')
+    assert checkout['with']['ref'] == "${{ github.event_name == 'schedule' && 'main' || github.ref }}"
+    for name in ('weekly', 'preview'):
+        assert workflows[name]['concurrency']['cancel-in-progress'] == 'false'
+
+
+def test_preview_marked_right_after_posting(workflows: dict[str, Any]) -> None:
+    names = [step.get('name') for step in workflows['preview']['jobs']['preview']['steps']]
+    assert names.index('Mark preview as posted') == names.index('Publish private preview') + 1
+
+
+@pytest.mark.parametrize(('name', 'needs'), [('weekly', ['build', 'deploy', 'publish']), ('preview', 'preview')])
+def test_failures_alert_the_private_channel(workflows: dict[str, Any], name: str, needs: Any) -> None:
+    job = workflows[name]['jobs']['alert']
+    assert job['needs'] == needs and job['if'] == 'failure()'
+    assert set(job['secrets']) == {'DISCORD_PREVIEW_WEBHOOK_URL'}
+    step = workflows['alert']['jobs']['alert']['steps'][0]
+    assert 'DISCORD_WEBHOOK_URL' not in step['env']
+    assert '"$DISCORD_PREVIEW_WEBHOOK_URL"' in step['run'] and '${{' not in step['run']
+    assert 'allowed_mentions: {parse: []}' in step['run']
 
 
 def test_secrets_are_scoped_to_their_steps(workflows: dict[str, Any]) -> None:
     for workflow in workflows.values():
         assert 'secrets.' not in str(workflow.get('env', {}))
         for job in workflow['jobs'].values():
-            assert 'secrets.' not in str({key: value for key, value in job.items() if key != 'steps'})
-            for step in job['steps']:
+            assert 'secrets.' not in str({key: value for key, value in job.items() if key not in ('steps', 'secrets')})
+            for step in job.get('steps', []):
                 env = step.get('env', {})
                 rest = str({key: value for key, value in step.items() if key != 'env'})
                 assert 'secrets.' not in rest
@@ -102,10 +136,10 @@ def test_secrets_are_scoped_to_their_steps(workflows: dict[str, Any]) -> None:
                         continue
                     assert value == '${{ secrets.' + key + ' }}'
                     if key.startswith('DISCORD_'):
-                        assert 'python run.py publish' in step['run']
+                        assert 'python run.py publish' in step['run'] or step['name'] == 'Send alert to the private channel'
                     else:
                         assert key in {'GITHUB_TOKEN', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY'}
-                        assert 'python run.py build' in step['run']
+                        assert 'python run.py build' in step['run'] or (key, step.get('id')) == ('GITHUB_TOKEN', 'gate')
 
 
 def test_weekly_dry_run_and_real_artifacts(workflows: dict[str, Any]) -> None:

@@ -8,10 +8,10 @@ The repository is still named `weekly-diff`; the old address `327979420.github.i
 
 ## What arrives when
 
-- **Friday around 20:00 Melbourne:** a preview goes to the private Discord channel. The website preview is also available to download from the Actions run as `site-preview`.
-- **Monday around 08:00 Melbourne:** the full issue appears on the website, then a short Discord post links to it. Until you go live, that post goes only to the private preview channel.
+- **Friday evening, from 17:00 Melbourne:** a preview goes to the private Discord channel. The website preview is also available to download from the Actions run as `site-preview`.
+- **Monday morning, from 07:00 Melbourne (usually 07:00–09:00):** the full issue appears on the website, then a short Discord post links to it. With `publish_enabled: false`, that post goes only to the private preview channel.
 
-Both times are one hour earlier in Melbourne winter (19:00 Friday and 07:00 Monday). GitHub may start scheduled runs late. The website updates even while public Discord posting is disabled.
+GitHub starts scheduled runs hours late, so each slot has several attempts: the first one inside the slot does the work and the rest do nothing. They also retry a failed build. If a run fails, an alert with a link to the log goes to the private channel (Actions → Failure alert → Run workflow sends a test). The website updates even while public Discord posting is disabled.
 
 ## Go live, pause, or rename
 
