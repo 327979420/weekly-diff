@@ -25,7 +25,7 @@ build/candidates.json            build/selection.json          data/issues/YYYY-
 - Facts come only from fetched source text; numbers in generated text must appear in the source (validator). Items failing validation are retried once, then replaced by the next candidate.
 - Every item links its source; primary sources preferred (config `primary_domains`).
 - No repeats across issues: `data/seen.json` (keyed by item key and canonical URL). Re-running the same week replaces that week's issue.
-- Issue id = ISO year-week of the run date in UTC. The Sunday 21:00 UTC run therefore publishes the week that just ended; the Friday preview builds the same id.
+- Issue id = ISO week just ended, in Melbourne time: Monday–Wednesday runs belong to last week, Thursday–Sunday runs to the current week. A late run keeps the same id.
 - LLM: one swappable module (`weekly_diff/llm/`). `provider: auto` uses Anthropic if `ANTHROPIC_API_KEY` is set, else OpenAI. Defaults: `claude-haiku-5-5` (JSON-schema structured output via `output_config.format`, `effort: low`, no temperature) or `gpt-5-mini`. Expected cost: a few cents per week.
 - Secrets only from environment variables; logging redacts them.
 

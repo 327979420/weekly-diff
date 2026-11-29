@@ -63,9 +63,9 @@ def _status(cfg: Config, args: argparse.Namespace) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = make_parser().parse_args(argv)
     setup_logging(args.verbose)
-    args.issue = args.issue or issue_id_for(datetime.now(timezone.utc))
     try:
         cfg = load_config(args.config)
+        args.issue = args.issue or issue_id_for(datetime.now(timezone.utc), cfg.site.timezone)
         if args.command == "status":
             _status(cfg, args)
         else:

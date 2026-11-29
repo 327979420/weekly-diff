@@ -1,6 +1,7 @@
-"""UTC issue identifiers and reporting windows."""
+"""Issue identifiers and reporting windows."""
 import re
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 
 def as_utc(dt: datetime) -> datetime:
@@ -9,8 +10,12 @@ def as_utc(dt: datetime) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
-def issue_id_for(dt: datetime) -> str:
-    year, week, _ = as_utc(dt).isocalendar()
+def issue_id_for(dt: datetime, tz: str) -> str:
+    """Local Thursday-Sunday belongs to the current ISO week; Monday-Wednesday to the one just ended.
+
+    Scheduled runs start hours late, so the id must not change when one slips past midnight.
+    """
+    year, week, _ = (as_utc(dt).astimezone(ZoneInfo(tz)) - timedelta(days=3)).isocalendar()
     return f"{year:04d}-{week:02d}"
 
 
