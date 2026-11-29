@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from weekly_diff import paths
 from weekly_diff.config import Config
 from weekly_diff.dates import as_utc, parse_issue_id, window
-from weekly_diff.dedupe import dedupe
+from weekly_diff.dedupe import dedupe, product_names
 from weekly_diff.http import Http
 from weekly_diff.images import cache_images
 from weekly_diff.llm import get_client
@@ -89,6 +89,22 @@ def _write_items(selection: Selection, cfg: Config, http: Http, llm: LLMClient,
     return sections
 
 
+def drop_duplicate_products(sections: dict[str, list[Item]]) -> dict[str, list[Item]]:
+    """Keep the best item per product: one clash must not discard the whole issue."""
+    ranked = sorted((item for rows in sections.values() for item in rows),
+                    key=lambda item: (-int(item.extra.get('try_now') is True), -item.score, item.key))
+    used: set[str] = set()
+    kept = set()
+    for item in ranked:
+        names = product_names(item.extra.get('candidate_title', '')) | product_names(item.headline)
+        if clash := used & names:
+            logging.getLogger(__name__).warning('Dropped %s: duplicate product %s', item.key, ', '.join(sorted(clash)))
+            continue
+        used |= names
+        kept.add(item.key)
+    return {section: [item for item in rows if item.key in kept] for section, rows in sections.items()}
+
+
 def _render(cfg: Config, issue: Issue, dry_run: bool) -> None:
     if not dry_run:
         render_site(cfg, paths.ISSUES, paths.SITE)
@@ -122,6 +138,7 @@ def run_build(cfg: Config, issue_id: str, now: datetime, dry_run: bool) -> Issue
     finally:
         http.close()
     vary_openings(sections, cfg, llm)
+    sections = drop_duplicate_products(sections)
     items = [item for rows in sections.values() for item in rows]
     if len(items) < max(3, cfg.issue.hard_min_items):
         raise ValueError('Too few validated items to publish')

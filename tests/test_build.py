@@ -11,7 +11,7 @@ import responses
 from weekly_diff import build, paths, pipeline
 from weekly_diff.config import Config, load_config
 from weekly_diff.llm.fake import FakeLLM
-from weekly_diff.models import Candidate, Issue
+from weekly_diff.models import Candidate, Issue, Item
 from weekly_diff.score import Scored
 from weekly_diff.select import Selection
 from weekly_diff.seen import load_seen
@@ -247,3 +247,36 @@ def test_build_persists_local_images(workspace: Config, monkeypatch: pytest.Monk
     assert all((paths.SITE / item.extra['image_local']).is_file() for item in saved.items())
     if dry_run:
         assert not paths.DATA.exists()
+
+
+def _stored_items() -> list[Item]:
+    row = json.loads((Path(__file__).parent / 'fixtures/issues/legacy-2026-42.json').read_text())
+    return [replace(item, extra={}) for item in Issue.from_dict(row).items()]
+
+
+def test_duplicate_product_drops_only_the_lower_scored_item(caplog: pytest.LogCaptureFixture) -> None:
+    base = _stored_items()[0]
+    low = replace(base, key='low', section='tools', headline='GitHub Copilot adds Claude Opus 5.5', score=6)
+    high = replace(base, key='high', section='models', headline='Claude Opus 5.5 is out', score=9)
+    other = replace(base, key='other', section='tools', headline='Zed ships a new editor panel', score=5)
+    kept = build.drop_duplicate_products({'models': [high], 'tools': [low, other]})
+    assert {section: [item.key for item in rows] for section, rows in kept.items()} == {'models': ['high'], 'tools': ['other']}
+    assert 'Dropped low: duplicate product opus:5.5' in caplog.text
+
+
+def test_clashing_headlines_do_not_fail_the_whole_issue(workspace: Config, monkeypatch: pytest.MonkeyPatch) -> None:
+    write = build._write_items
+
+    def clash(*args: object) -> dict[str, list[Item]]:
+        sections = write(*args)
+        items = [item for rows in sections.values() for item in rows]
+        for item, title in zip(items, ('Claude Opus 5.5 is out', 'GitHub Copilot adds Claude Opus 5.5')):
+            item.headline = item.extra['candidate_title'] = title
+        clash.total = len(items)
+        return sections
+
+    monkeypatch.setattr(build, '_write_items', clash)
+    monkeypatch.setattr(build, 'get_client', lambda cfg: FakeLLM(fake_response))
+    issue = build.run_build(workspace, '2026-41', NOW, False)
+    assert len(list(issue.items())) == clash.total - 1
+    assert not validate_issue(issue, workspace)
