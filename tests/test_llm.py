@@ -7,12 +7,16 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import anthropic
+import httpx2
 import openai
 import pytest
 
 from weekly_diff.config import load_config
 from weekly_diff.llm import LLMError, LLMNotConfigured, get_client
 from weekly_diff.llm.base import InvalidJSON, parse_json, strict_schema
+
+# Newer SDKs inspect the request, so error tests need a real one.
+REQUEST = httpx2.Request('POST', 'https://example.com')
 
 DATA = json.loads((Path(__file__).parent / 'fixtures/shortlist.json').read_text())
 
@@ -116,9 +120,9 @@ def test_sdk_errors_are_safe(provider: str, kind: str, sdk_mocks: dict[str, Mock
     monkeypatch.setenv(f'{provider.upper()}_API_KEY', 'test-placeholder')
     module = anthropic if provider == 'anthropic' else openai
     if kind == 'APIConnectionError':
-        error = module.APIConnectionError(message='private key and request', request=Mock())
+        error = module.APIConnectionError(message='private key and request', request=REQUEST)
     else:
-        error = getattr(module, kind)('private key and request', response=Mock(status_code=429), body=None)
+        error = getattr(module, kind)('private key and request', response=httpx2.Response(429, request=REQUEST), body=None)
     sdk = sdk_mocks[provider].return_value
     (sdk.messages.create if provider == 'anthropic' else sdk.responses.create).side_effect = error
     with pytest.raises(LLMError) as caught:
@@ -245,7 +249,7 @@ def test_status_error_details_redacted(provider: str, status: int, sdk_mocks: di
     error_class = module.RateLimitError if status == 429 else module.APIStatusError
     sdk = sdk_mocks[provider].return_value
     method = sdk.messages.create if provider == 'anthropic' else sdk.responses.create
-    method.side_effect = error_class('private prompt and headers', response=Mock(status_code=status), body=body)
+    method.side_effect = error_class('private prompt and headers', response=httpx2.Response(status, request=REQUEST), body=body)
     with pytest.raises(LLMError) as error:
         get_client(load_config(Path(__file__).parent / 'fixtures/config.yaml')).complete_json('', '', {}, 10)
     message = str(error.value)
@@ -264,7 +268,7 @@ def test_sdk_timeout(provider: str, timeout: float, sdk_mocks: dict[str, Mock],
     module = anthropic if provider == 'anthropic' else openai
     sdk = sdk_mocks[provider].return_value
     method = sdk.messages.create if provider == 'anthropic' else sdk.responses.create
-    method.side_effect = module.APITimeoutError(request=Mock())
+    method.side_effect = module.APITimeoutError(request=REQUEST)
     monkeypatch.setattr(f'weekly_diff.llm.{provider}_client.monotonic', Mock(side_effect=[10.0, 12.5]))
     cfg = load_config(Path(__file__).parent / 'fixtures/config.yaml')
     cfg = replace(cfg, llm=replace(cfg.llm, timeout_seconds=timeout))
