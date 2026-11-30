@@ -2,7 +2,9 @@ name: Weekly issue
 
 on:
   schedule:
-    # GitHub starts these 2-5 hours late; the first one inside the Monday slot publishes.
+    # GitHub starts these 2-6 hours late and the delay grows; the first one inside the Monday slot publishes.
+    - cron: '17 13 * * 0'
+    - cron: '17 15 * * 0'
     - cron: '17 17 * * 0'
     - cron: '17 19 * * 0'
     - cron: '17 21 * * 0'

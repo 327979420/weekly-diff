@@ -3,6 +3,7 @@ name: Friday preview
 on:
   schedule:
     # GitHub starts these 5-10 hours late; the first one inside the Friday slot posts.
+    - cron: '17 22 * * 4'
     - cron: '17 1 * * 5'
     - cron: '17 4 * * 5'
     - cron: '17 8 * * 5'

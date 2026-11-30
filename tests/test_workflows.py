@@ -30,8 +30,8 @@ def action_step(job: dict[str, Any], action: str) -> dict[str, Any]:
 
 
 @pytest.mark.parametrize(('name', 'crons'), [
-    ('weekly', ['17 17 * * 0', '17 19 * * 0', '17 21 * * 0', '17 23 * * 0']),
-    ('preview', ['17 1 * * 5', '17 4 * * 5', '17 8 * * 5'])])
+    ('weekly', ['17 13 * * 0', '17 15 * * 0', '17 17 * * 0', '17 19 * * 0', '17 21 * * 0', '17 23 * * 0']),
+    ('preview', ['17 22 * * 4', '17 1 * * 5', '17 4 * * 5', '17 8 * * 5'])])
 def test_schedules_and_manual_defaults(workflows: dict[str, Any], name: str, crons: list[str]) -> None:
     events = workflows[name]['on']
     assert events['schedule'] == [{'cron': cron} for cron in crons]
