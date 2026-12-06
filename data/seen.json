@@ -54,6 +54,12 @@
       "title": "shrink-anything removes dead code and keeps only the cuts your tests still pass",
       "url": "https://github.com/EL4CTEO/shrink-anything"
     },
+    "github:erkamyaman/rust-anything": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Rust Anything: port your app to Rust, checked against the original",
+      "url": "https://github.com/erkamyaman/rust-anything"
+    },
     "github:fayazara/robot-heads": {
       "first_seen": "2026-10-13",
       "issue": "2026-42",
@@ -222,11 +228,29 @@
       "title": "claude-mem\uff1a\u8ba9 Claude Code \u7b49 AI \u7f16\u7a0b\u52a9\u624b\u8bb0\u4f4f\u4e4b\u524d\u7684\u4f1a\u8bdd\u5185\u5bb9",
       "url": "https://github.com/thedotmack/claude-mem"
     },
+    "github:tt-a1i/archify": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Archify turns an idea or codebase into an interactive diagram your AI agent makes",
+      "url": "https://github.com/tt-a1i/archify"
+    },
     "github:wheresryan22/anatomy": {
       "first_seen": "2026-10-12",
       "issue": "2026-42",
       "title": "Anatomy: a Claude skill that builds technical ideas as interactive isometric machines",
       "url": "https://github.com/wheresryan22/anatomy"
+    },
+    "github:wrong-nebula/forma": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Forma: a small Rust 3D modeling engine that AI agents can drive instead of Blender",
+      "url": "https://github.com/wrong-nebula/forma"
+    },
+    "github:yetone/magpie": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "magpie pools the AI plans you already pay for and lets any coding agent use them",
+      "url": "https://github.com/yetone/magpie"
     },
     "github:zhongerxin/iphone-use": {
       "first_seen": "2026-10-12",
@@ -306,6 +330,12 @@
       "title": "MOSS-Image-SFT: a text-to-image model you can run yourself with Python",
       "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT"
     },
+    "hf:OpenUncensored/Qwen4-35B-A3B-Uncensored": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored"
+    },
     "hf:Qwen/Qwen-Image-2.1": {
       "first_seen": "2026-10-12",
       "issue": "2026-42",
@@ -318,6 +348,24 @@
       "title": "Qwen-Image-2.1-Turbo: a quicker model that makes and edits images",
       "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
     },
+    "hf:Qwen/Qwen4-35B-A3B": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    "hf:Qwen/Qwen4-35B-A3B-FP8": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Qwen/Qwen4-35B-A3B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+    },
+    "hf:baidu/Unlimited-SVG": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Baidu's Unlimited-SVG redraws any image as an editable SVG",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
     "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
       "first_seen": "2026-10-25",
       "issue": "2026-43",
@@ -329,6 +377,12 @@
       "issue": "2026-42",
       "title": "Google releases EmbeddingGemma 2, an open multimodal embedding model for text, images",
       "url": "https://huggingface.co/google/embeddinggemma-2"
+    },
+    "hf:ibm-granite/granite-docling-v2-2b": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Granite Docling V2 2B turns a page image into text, tables and formulas in one pass",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
     },
     "hf:llamaindex/OCRia-nano-1": {
       "first_seen": "2026-11-30",
@@ -348,6 +402,18 @@
       "title": "MiniCPM-V 4.7 is a vision model that can run on an iPhone",
       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B"
     },
+    "hf:strata-engine/Qwen4-35B-A3B-Strata": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "strata-engine/Qwen4-35B-A3B-Strata",
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"
+    },
+    "hfspace:Lakonik/pi-H3": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "pi-H3: a video model that makes clips in 2 to 4 steps, no decoder",
+      "url": "https://huggingface.co/spaces/Lakonik/pi-H3"
+    },
     "hfspace:MiniMaxAI/minimax-h3-image": {
       "first_seen": "2026-11-16",
       "issue": "2026-47",
@@ -365,6 +431,12 @@
       "issue": "2026-47",
       "title": "Qwen3.5-4B-3D-Coder Studio turns a text prompt into a live, interactive 3D Three.js scene",
       "url": "https://huggingface.co/spaces/akhaliq/qwen35-3d-coder-studio"
+    },
+    "hfspace:baidu/Unlimited-SVG": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "baidu/Unlimited-SVG",
+      "url": "https://huggingface.co/spaces/baidu/Unlimited-SVG"
     },
     "hfspace:briaai/Fibo-2.0-editing": {
       "first_seen": "2026-11-02",
@@ -510,6 +582,12 @@
       "title": "Claude Duet: a proactive agent that sends a morning brief and handles bigger tasks",
       "url": "https://claude.com/product/claude-duet"
     },
+    "https://claude.com/resources/articles/introducing-personal-finance-in-claude": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Claude Personal Finance: connect your bank, then ask where your money went",
+      "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude"
+    },
     "https://claude.com/resources/articles/sheets-whiteboards-data": {
       "first_seen": "2026-11-16",
       "issue": "2026-47",
@@ -594,6 +672,12 @@
       "title": "GPT 6.2 Astra solves a historical mystery",
       "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical"
     },
+    "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "LLM UI Smells: a guide to the flashy extras AI tools keep adding to apps",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+    },
     "https://gist.github.com/flamerix-ai/c3905705cc4205e5de3011fa2e74efce": {
       "first_seen": "2026-11-02",
       "issue": "2026-45",
@@ -647,6 +731,12 @@
       "issue": "2026-45",
       "title": "Hob: a free, open-source app to run AI on your own computer",
       "url": "https://github.com/FrigadeHQ/hob"
+    },
+    "https://github.com/MiniMax-AI/MiniMax-M4": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "MiniMax-M4: an open-weight multimodal model with 2.74T parameters, weights coming soon",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4"
     },
     "https://github.com/anthropics/claude-code/issues/107757": {
       "first_seen": "2026-11-09",
@@ -725,6 +815,12 @@
       "issue": "2026-42",
       "title": "Liquid AI's open d1-3B decision model reads text and images and answers in milliseconds",
       "url": "https://huggingface.co/blog/LiquidAI/open-d1"
+    },
+    "https://huggingface.co/blog/qwen4": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Qwen4-35B-A3B: a model that reads text, images and video",
+      "url": "https://huggingface.co/blog/qwen4"
     },
     "https://janlukas.blog/posts/ai-self-hosting": {
       "first_seen": "2026-11-30",
@@ -809,6 +905,12 @@
       "issue": "2026-42",
       "title": "Sharing AI progress in mathematics",
       "url": "https://openai.com/index/sharing-ai-progress-in-mathematics"
+    },
+    "https://openeurollm.eu/blog/prelude-announcement": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Prelude 9B: a fully open European base model trained on 35 languages",
+      "url": "https://openeurollm.eu/blog/prelude-announcement"
     },
     "https://phorion.io/blog/offical-claude-code-vsx-compromise/": {
       "first_seen": "2026-11-02",
@@ -948,6 +1050,18 @@
       "title": "Liquid AI's d1 is available on AI Gateway",
       "url": "https://vercel.com/changelog/liquid-ai-d1-is-available-on-ai-gateway"
     },
+    "https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Qwen4-35B-A3B now available on AI Gateway",
+      "url": "https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway"
+    },
+    "https://www.aboutamazon.com/amazon-ergo": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Amazon Ergo\uff1a\u53ef\u4ee5\u514d\u8d39\u4e0b\u8f7d\u81ea\u5df1\u8fd0\u884c\u7684\u7f16\u7a0b\u4e0e\u4ee3\u7406\u6a21\u578b",
+      "url": "https://aboutamazon.com/amazon-ergo"
+    },
     "https://www.anthropic.com/claude-fable-and-mythos-5-2": {
       "first_seen": "2026-11-16",
       "issue": "2026-47",
@@ -971,6 +1085,12 @@
       "issue": "2026-46",
       "title": "Anthropic explains how Claude agents remember things, and how \"dreaming\" fixes bad notes",
       "url": "https://anthropic.com/research/components-of-agent-memory"
+    },
+    "https://www.hetzner.com/ai/inference-api/": {
+      "first_seen": "2026-12-06",
+      "issue": "2026-49",
+      "title": "Hetzner Inference API: European-hosted AI models with an OpenAI-style interface",
+      "url": "https://hetzner.com/ai/inference-api"
     },
     "https://www.kimi.ai/blog/kimi-k3-1-pro": {
       "first_seen": "2026-10-25",
