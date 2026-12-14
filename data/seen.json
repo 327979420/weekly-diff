@@ -24,6 +24,12 @@
       "title": "SolidCraft: open-source 3D CAD app that AI agents can drive through MCP",
       "url": "https://github.com/bherbruck/solidcraft"
     },
+    "github:coreyhaines31/marketingskills": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "marketingskills: a free pack of marketing skills for Claude Code and other AI agents",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+    },
     "github:deadinternetstudios/100x-engineer-skill": {
       "first_seen": "2026-11-30",
       "issue": "2026-48",
@@ -162,6 +168,12 @@
       "title": "AI Job Search: a free-to-fork framework that runs job applications through Claude Code",
       "url": "https://github.com/MadsLorentzen/ai-job-search"
     },
+    "github:microsoft/freehand": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Freehand: an agent helper that gives the model one shell tool and lets it run the rest",
+      "url": "https://github.com/microsoft/FreeHand"
+    },
     "github:moh4696/inkworks-skill": {
       "first_seen": "2026-11-30",
       "issue": "2026-48",
@@ -191,6 +203,12 @@
       "issue": "2026-42",
       "title": "OpenAI releases 719 AI-produced math manuscripts with partial Lean formalizations",
       "url": "https://github.com/openai/math"
+    },
+    "github:openai/mcpfs": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "mcpfs\uff1a\u628a MCP \u670d\u52a1\u5668\u53d8\u6210\u53ef\u4ee5\u7528 cat \u548c shell \u547d\u4ee4\u8bfb\u5199\u7684\u6587\u4ef6\u5939",
+      "url": "https://github.com/openai/mcpfs"
     },
     "github:stablyai/orca": {
       "first_seen": "2026-10-25",
@@ -233,6 +251,12 @@
       "issue": "2026-49",
       "title": "Archify turns an idea or codebase into an interactive diagram your AI agent makes",
       "url": "https://github.com/tt-a1i/archify"
+    },
+    "github:unslothai/unsloth": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Unsloth Desktop runs and trains AI models on your own computer",
+      "url": "https://github.com/unslothai/unsloth"
     },
     "github:wheresryan22/anatomy": {
       "first_seen": "2026-10-12",
@@ -456,6 +480,12 @@
       "title": "BFS Best Face Swap demo swaps heads in images using Qwen-Image-2.1",
       "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap"
     },
+    "hfspace:kandinskylab/Kandinsky-ImageSR-2.0-Demo": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Kandinsky ImageSR 2.0: a one-step tool that sharpens and enlarges images",
+      "url": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo"
+    },
     "hfspace:linoyts/qwen-image-2-1-realtime": {
       "first_seen": "2026-11-02",
       "issue": "2026-45",
@@ -504,6 +534,12 @@
       "title": "Gemini 4 Carbon is the new #1 on the Artificial Analysis Intelligence Index v5",
       "url": "https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1"
     },
+    "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    },
     "https://artificialanalysis.ai/models/claude-fable-5-2": {
       "first_seen": "2026-11-16",
       "issue": "2026-47",
@@ -521,6 +557,18 @@
       "issue": "2026-46",
       "title": "The Little Book of Generative AI Foundations: a math primer on how image and text",
       "url": "https://arxiv.org/abs/2605.29713"
+    },
+    "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Copilot Fusion picks models turn by turn for coding agents",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost"
+    },
+    "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "GPT-6.3 Astra arrives in GitHub Copilot for coding agents",
+      "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot"
     },
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/": {
       "first_seen": "2026-11-16",
@@ -570,6 +618,12 @@
       "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
       "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade"
     },
+    "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Local LLM dev: a blogger tried Qwen4 35B A3B against a paid model",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here"
+    },
     "https://brave.com/blog/search-api-agentic-payments/": {
       "first_seen": "2026-11-16",
       "issue": "2026-47",
@@ -581,6 +635,12 @@
       "issue": "2026-43",
       "title": "Claude Duet: a proactive agent that sends a morning brief and handles bigger tasks",
       "url": "https://claude.com/product/claude-duet"
+    },
+    "https://claude.com/resources/articles/explore-artifacts": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Anthropic adds Explore, a page where Claude artifacts from coworkers can be reused",
+      "url": "https://claude.com/resources/articles/explore-artifacts"
     },
     "https://claude.com/resources/articles/introducing-personal-finance-in-claude": {
       "first_seen": "2026-12-06",
@@ -599,6 +659,12 @@
       "issue": "2026-42",
       "title": "Claude Code team's code review: machines read most code, humans focus on risk",
       "url": "https://claude.dev/blog/solving-code-review-at-anthropic"
+    },
+    "https://cohere.com/blog/transcribe-2": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+      "url": "https://cohere.com/blog/transcribe-2"
     },
     "https://deepmind.google/blog/developing-gemini-4-argon-responsibly-and-safely/": {
       "first_seen": "2026-10-18",
@@ -858,6 +924,12 @@
       "title": "Mistral Large 4",
       "url": "https://mistral.ai/news/mistral-large-4/\\"
     },
+    "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "How to make real pixel art games with AI: eight rules that stop the sloppy look",
+      "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai"
+    },
     "https://news.ycombinator.com/item?id=50151036": {
       "first_seen": "2026-10-25",
       "issue": "2026-43",
@@ -935,6 +1007,18 @@
       "issue": "2026-46",
       "title": "Astra reads and edits neural network weights, not just text",
       "url": "https://rikiyat.github.io/blog/weight-space-programming"
+    },
+    "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast"
+    },
+    "https://simonwillison.net/2026/Dec/7/transcribe-2/": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Cohere Transcribe 2 gets a web app for live speech-to-text",
+      "url": "https://simonwillison.net/2026/Dec/7/transcribe-2"
     },
     "https://simonwillison.net/2026/Nov/10/prompting-claude-fable-52/": {
       "first_seen": "2026-11-16",
@@ -1038,6 +1122,12 @@
       "title": "Gemini Omni 1.2 Flash now available on AI Gateway",
       "url": "https://vercel.com/changelog/gemini-omni-1-2-flash-now-available-on-ai-gateway"
     },
+    "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "GPT-6.3 Astra now available on AI Gateway",
+      "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway"
+    },
     "https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway": {
       "first_seen": "2026-10-25",
       "issue": "2026-43",
@@ -1061,6 +1151,12 @@
       "issue": "2026-49",
       "title": "Amazon Ergo\uff1a\u53ef\u4ee5\u514d\u8d39\u4e0b\u8f7d\u81ea\u5df1\u8fd0\u884c\u7684\u7f16\u7a0b\u4e0e\u4ee3\u7406\u6a21\u578b",
       "url": "https://aboutamazon.com/amazon-ergo"
+    },
+    "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges": {
+      "first_seen": "2026-12-14",
+      "issue": "2026-50",
+      "title": "Kimi K3.1 Pro matches Claude Mythos 5 on UK AISI's new cyber test ranges",
+      "url": "https://aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
     },
     "https://www.anthropic.com/claude-fable-and-mythos-5-2": {
       "first_seen": "2026-11-16",
