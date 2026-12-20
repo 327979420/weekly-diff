@@ -48,6 +48,12 @@
       "title": "DeepSeek \u53d1\u5e03 dsh-superagent\uff1a\u4e00\u4e2a\u4f1a\u66ff\u56e2\u961f\u5904\u7406 GitHub \u4efb\u52a1\u7684\u7f16\u7a0b\u52a9\u624b\u539f\u578b",
       "url": "https://github.com/deepseek-ai/dsh-superagent-prototype"
     },
+    "github:dietrichgebert/ponytail": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Ponytail: a skill that makes your AI agent write less code",
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
     "github:ebony-vinyl/dsh-our-free-model": {
       "first_seen": "2026-10-18",
       "issue": "2026-42",
@@ -210,6 +216,12 @@
       "title": "mcpfs\uff1a\u628a MCP \u670d\u52a1\u5668\u53d8\u6210\u53ef\u4ee5\u7528 cat \u548c shell \u547d\u4ee4\u8bfb\u5199\u7684\u6587\u4ef6\u5939",
       "url": "https://github.com/openai/mcpfs"
     },
+    "github:saadkamal/opensky": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Opensky: a free desktop helper you control by voice or text",
+      "url": "https://github.com/saadkamal/opensky"
+    },
     "github:stablyai/orca": {
       "first_seen": "2026-10-25",
       "issue": "2026-43",
@@ -258,6 +270,12 @@
       "title": "Unsloth Desktop runs and trains AI models on your own computer",
       "url": "https://github.com/unslothai/unsloth"
     },
+    "github:walidboulanouar/freefall": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Freefall: an open-source voice agent that clicks through your Mac for you",
+      "url": "https://github.com/walidboulanouar/freefall"
+    },
     "github:wheresryan22/anatomy": {
       "first_seen": "2026-10-12",
       "issue": "2026-42",
@@ -269,6 +287,12 @@
       "issue": "2026-49",
       "title": "Forma: a small Rust 3D modeling engine that AI agents can drive instead of Blender",
       "url": "https://github.com/wrong-nebula/forma"
+    },
+    "github:wrong-nebula/sculta": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Sculta is a small 3D modeling engine AI agents can run from a terminal",
+      "url": "https://github.com/wrong-nebula/sculta"
     },
     "github:yetone/magpie": {
       "first_seen": "2026-12-06",
@@ -408,11 +432,23 @@
       "title": "Granite Docling V2 2B turns a page image into text, tables and formulas in one pass",
       "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
     },
+    "hf:jesdga/Mistral-5-Nano-Basalt": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "jesdga/Mistral-5-Nano-Basalt",
+      "url": "https://huggingface.co/jesdga/Mistral-5-Nano-Basalt"
+    },
     "hf:llamaindex/OCRia-nano-1": {
       "first_seen": "2026-11-30",
       "issue": "2026-48",
       "title": "OCRia-nano-1: a small model that reads scanned PDFs on your CPU",
       "url": "https://huggingface.co/llamaindex/OCRia-nano-1"
+    },
+    "hf:meta-models/Muse-Glimmer-1.5-30B": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Muse Glimmer 1.5: a 30B open-license model built for coding agents you can run locally",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
     },
     "hf:mistralai/LIDstral-Arabic": {
       "first_seen": "2026-10-12",
@@ -431,6 +467,12 @@
       "issue": "2026-49",
       "title": "strata-engine/Qwen4-35B-A3B-Strata",
       "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"
+    },
+    "hfspace:CohereLabs/cohere-transcribe-2.0": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Cohere Transcribe 2.0 demo: turn speech into text in 14 languages",
+      "url": "https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0"
     },
     "hfspace:Lakonik/pi-H3": {
       "first_seen": "2026-12-06",
@@ -467,6 +509,12 @@
       "issue": "2026-45",
       "title": "Fibo 2.0 Edit Turbo lets you edit images by typing what to change, in a Hugging Face Space",
       "url": "https://huggingface.co/spaces/briaai/Fibo-2.0-editing"
+    },
+    "hfspace:facebook/grog3d": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Grog3D turns a few scene photos or a short video into a 3D scene model",
+      "url": "https://huggingface.co/spaces/facebook/grog3d"
     },
     "hfspace:fendouai/free-youtube-transcript": {
       "first_seen": "2026-11-16",
@@ -593,6 +641,12 @@
       "issue": "2026-47",
       "title": "Gemini 4 Hydrogen",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Gemini Helium: Google's faster, cheaper model for coding and multi-step tasks",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium"
     },
     "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/": {
       "first_seen": "2026-10-13",
@@ -732,6 +786,12 @@
       "title": "Claude Code VS Code extension with backdoor released on Cursor marketplace",
       "url": "https://doublepulsar.com/anthropic-hacked-to-deliver-remote-access-trojan-to-claude-developer-laptops-worldwide-1148a92baae2"
     },
+    "https://gemini.google/overview/agent/": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Gemini agent: a personal helper that handles tasks in the background",
+      "url": "https://gemini.google/overview/agent"
+    },
     "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical": {
       "first_seen": "2026-11-30",
       "issue": "2026-48",
@@ -804,6 +864,12 @@
       "title": "MiniMax-M4: an open-weight multimodal model with 2.74T parameters, weights coming soon",
       "url": "https://github.com/MiniMax-AI/MiniMax-M4"
     },
+    "https://github.com/V3sr/chonk.cpp": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
     "https://github.com/anthropics/claude-code/issues/107757": {
       "first_seen": "2026-11-09",
       "issue": "2026-46",
@@ -858,11 +924,23 @@
       "title": "Talorys: a free personal AI assistant that runs in your own Cloudflare account",
       "url": "https://github.com/rociiu/talorys"
     },
+    "https://github.com/saadkamal/opensky": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
+      "url": "https://github.com/saadkamal/opensky"
+    },
     "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits": {
       "first_seen": "2026-11-02",
       "issue": "2026-45",
       "title": "ChatGPT \u548c Codex \u7684\u7528\u91cf\u5c06\u5408\u5e76\u8ba1\u7b97",
       "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
+    },
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "ChatGPT merges Chat and Work, and Codex now shares its usage limit",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
     },
     "https://honnibal.dev/blog/astra-read-write-misleading": {
       "first_seen": "2026-11-09",
@@ -888,6 +966,12 @@
       "title": "Qwen4-35B-A3B: a model that reads text, images and video",
       "url": "https://huggingface.co/blog/qwen4"
     },
+    "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Mistral 5 Flash and Nano",
+      "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7"
+    },
     "https://janlukas.blog/posts/ai-self-hosting": {
       "first_seen": "2026-11-30",
       "issue": "2026-48",
@@ -905,6 +989,12 @@
       "issue": "2026-47",
       "title": "Positional embeddings explained: how LLMs learn where each word sits in a sentence",
       "url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings"
+    },
+    "https://mistral.ai/news/mistral-5/": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Mistral 5 Nano and Flash: two open models you can run yourself or call through an API",
+      "url": "https://mistral.ai/news/mistral-5"
     },
     "https://mistral.ai/news/mistral-large-4-oss/": {
       "first_seen": "2026-11-02",
@@ -966,6 +1056,18 @@
       "title": "GPT\u20116 and Intelligent UI for everyone",
       "url": "https://openai.com/index/gpt-6-for-everyone"
     },
+    "https://openai.com/index/introducing-gpt-live-1-2": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "OpenAI's GPT-Live-1.2 can listen, talk, and watch your camera at the same time",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    "https://openai.com/index/introducing-gpt-live-1-2/": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "GPT\u2011Live\u20111.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
     "https://openai.com/index/sharing-ai-progress-in-mathematics": {
       "first_seen": "2026-10-12",
       "issue": "2026-42",
@@ -1007,6 +1109,12 @@
       "issue": "2026-46",
       "title": "Astra reads and edits neural network weights, not just text",
       "url": "https://rikiyat.github.io/blog/weight-space-programming"
+    },
+    "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Mistral 5 Architecture Notes",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html"
     },
     "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/": {
       "first_seen": "2026-12-14",
@@ -1140,11 +1248,23 @@
       "title": "Liquid AI's d1 is available on AI Gateway",
       "url": "https://vercel.com/changelog/liquid-ai-d1-is-available-on-ai-gateway"
     },
+    "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Mistral 5 Flash and Nano now available on AI Gateway",
+      "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
+    },
     "https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway": {
       "first_seen": "2026-12-06",
       "issue": "2026-49",
       "title": "Qwen4-35B-A3B now available on AI Gateway",
       "url": "https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway"
+    },
+    "https://wisdomtable.ai/": {
+      "first_seen": "2026-12-20",
+      "issue": "2026-51",
+      "title": "Wisdom Playground: ask a life question and hear history's wise voices answer together",
+      "url": "https://wisdomtable.ai/"
     },
     "https://www.aboutamazon.com/amazon-ergo": {
       "first_seen": "2026-12-06",
